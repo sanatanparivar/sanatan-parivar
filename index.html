@@ -18,6 +18,7 @@ body {
     font-family: Arial, sans-serif;
     background: #f7f4ed;
     color: #263238;
+    line-height: 1.6;
 }
 
 header {
@@ -73,14 +74,13 @@ nav a {
 
 .btn {
     display: inline-block;
-    margin-top: 22px;
-    padding: 12px 28px;
+    margin: 10px 4px;
+    padding: 12px 24px;
     background: #d4af37;
     color: #142746;
     border: none;
     border-radius: 25px;
     font-weight: bold;
-    text-decoration: none;
     cursor: pointer;
 }
 
@@ -160,8 +160,41 @@ nav a {
     margin-bottom: 10px;
 }
 
-.post p {
-    line-height: 1.7;
+.auth-box {
+    max-width: 450px;
+    margin: 35px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 2px 12px #0002;
+    text-align: center;
+}
+
+.auth-box h2 {
+    color: #142746;
+    margin-bottom: 12px;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#sp-message {
+    margin-top: 15px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#sp-reset-box {
+    display: none;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
 }
 
 footer {
@@ -197,7 +230,7 @@ footer {
     एक ऐसा डिजिटल परिवार जहाँ संस्कृति, संस्कार,<br>
     ज्ञान और आध्यात्मिकता का संगम हो।
     </p>
-    <a href="#community" class="btn">परिवार से जुड़ें</a>
+    <a href="#login" class="btn">परिवार से जुड़ें</a>
 </section>
 
 <main class="container">
@@ -219,7 +252,7 @@ footer {
             <p>सनातन ज्ञान और विचार</p>
         </div>
 
-        <div class="card">
+        <div class="card" id="library">
             <div class="icon">📖</div>
             <h3>धर्म ग्रंथ</h3>
             <p>वेद, पुराण और गीता</p>
@@ -273,9 +306,68 @@ footer {
         </p>
     </div>
 
-    <section class="mantra" id="library">
+    <section class="mantra">
         <h3>ज्ञान की ओर एक कदम</h3>
         <p>पढ़ें, समझें और जीवन में उतारें।</p>
+    </section>
+
+    <!-- LOGIN SYSTEM -->
+
+    <section class="auth-box" id="login">
+
+        <h2>🕉️ सनातन परिवार</h2>
+
+        <p>हमारे डिजिटल परिवार से जुड़ें।</p>
+
+        <input
+            id="sp-email"
+            type="email"
+            placeholder="अपना ईमेल लिखें"
+            autocomplete="email"
+        >
+
+        <input
+            id="sp-password"
+            type="password"
+            placeholder="पासवर्ड (कम से कम 6 अक्षर)"
+            autocomplete="current-password"
+        >
+
+        <button id="sp-signup" class="btn">
+            नया अकाउंट बनाएँ
+        </button>
+
+        <button id="sp-login" class="btn">
+            लॉगिन करें
+        </button>
+
+        <button id="sp-forgot" class="btn">
+            पासवर्ड भूल गए?
+        </button>
+
+        <button id="sp-logout" class="btn" style="display:none;">
+            लॉगआउट
+        </button>
+
+        <div id="sp-reset-box">
+
+            <h3>नया पासवर्ड बनाएँ</h3>
+
+            <input
+                id="sp-new-password"
+                type="password"
+                placeholder="नया पासवर्ड लिखें"
+                autocomplete="new-password"
+            >
+
+            <button id="sp-update-password" class="btn">
+                नया पासवर्ड सेव करें
+            </button>
+
+        </div>
+
+        <p id="sp-message"></p>
+
     </section>
 
 </main>
@@ -288,152 +380,186 @@ footer {
     <br>
     प्रेम • सेवा • संस्कार • संस्कृति
 </footer>
-<!-- SANATAN PARIVAR LOGIN SYSTEM -->
 
-<section style="max-width:420px;margin:30px auto;padding:22px;background:white;border-radius:15px;box-shadow:0 2px 12px #0002;text-align:center;">
+<!-- SUPABASE AUTHENTICATION -->
 
-<h2 style="color:#142746;">🕉️ सनातन परिवार में आपका स्वागत है</h2>
+<script type="module">
 
-<p>नए सदस्य हैं तो पंजीकरण करें।</p>
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-<input id="sp-email" type="email" placeholder="अपना ईमेल लिखें"
-style="width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px;">
+const SUPABASE_URL =
+'https://fflhtprkyrpiztjicqvj.supabase.co';
 
-<input id="sp-password" type="password" placeholder="पासवर्ड (कम से कम 6 अक्षर)"
-style="width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px;">
+const SUPABASE_KEY =
+'sb_publishable_cfhgSLlisUWdGug2nt5nrg_Z_hOh9_p';
 
-<button id="sp-signup" class="btn">नया अकाउंट बनाएँ</button>
+const SITE_URL =
+window.location.origin + window.location.pathname;
 
-<button id="sp-login" class="btn">लॉगिन करें</button>
+const supabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
-<button id="sp-logout" class="btn" style="display:none;">लॉगआउट</button>
+const email = document.getElementById('sp-email');
+const password = document.getElementById('sp-password');
+const message = document.getElementById('sp-message');
 
-<p id="sp-message" style="margin-top:15px;font-size:14px;"></p>
-<button id="sp-forgot" class="btn">
-पासवर्ड भूल गए?
-</button>
+const resetBox = document.getElementById('sp-reset-box');
 
-<div id="sp-reset-box" style="display:none;margin-top:15px;">
-    <h3>नया पासवर्ड बनाएँ</h3>
-    <input id="sp-new-password"
-    type="password"
-    placeholder="नया पासवर्ड (कम से कम 6 अक्षर)"
-    style="width:100%;padding:12px;margin:10px 0;">
+const signupButton = document.getElementById('sp-signup');
+const loginButton = document.getElementById('sp-login');
+const logoutButton = document.getElementById('sp-logout');
+const forgotButton = document.getElementById('sp-forgot');
+const updateButton = document.getElementById('sp-update-password');
 
-    <button id="sp-update-password" class="btn">
-    नया पासवर्ड सेव करें
-    </button>
-</div>
-</section>
+function showMessage(text) {
+    message.innerText = text;
+}
+
+// SIGN UP
+
+signupButton.onclick = async () => {
+
+    if (!email.value.trim() || password.value.length < 6) {
+        showMessage('सही ईमेल और कम से कम 6 अक्षर का पासवर्ड डालें।');
+        return;
+    }
+
+    showMessage('पंजीकरण हो रहा है...');
+
+    const { error } = await supabase.auth.signUp({
+        email: email.value.trim(),
+        password: password.value,
+        options: {
+            emailRedirectTo: SITE_URL
+        }
+    });
+
+    showMessage(
+        error
+        ? error.message
+        : 'पंजीकरण सफल! अपने ईमेल में पुष्टि लिंक देखें।'
+    );
+};
+
+// LOGIN
+
+loginButton.onclick = async () => {
+
+    if (!email.value.trim() || !password.value) {
+        showMessage('कृपया ईमेल और पासवर्ड भरें।');
+        return;
+    }
+
+    showMessage('लॉगिन हो रहा है...');
+
+    const { error } = await supabase.auth.signInWithPassword({
+        email: email.value.trim(),
+        password: password.value
+    });
+
+    if (error) {
+        showMessage(error.message);
+    } else {
+        showMessage('आपका स्वागत है! लॉगिन सफल हुआ।');
+        logoutButton.style.display = 'inline-block';
+    }
+};
+
 // FORGOT PASSWORD
-document.getElementById('sp-forgot').onclick = async () => {
+
+forgotButton.onclick = async () => {
+
     const userEmail = email.value.trim();
 
     if (!userEmail) {
-        message.innerText = 'पहले अपना ईमेल लिखें।';
+        showMessage('पहले अपना ईमेल लिखें।');
         return;
     }
 
-    message.innerText = 'रिकवरी ईमेल भेजा जा रहा है...';
+    showMessage('रिकवरी ईमेल भेजा जा रहा है...');
 
-    const { error } = await supabase.auth.resetPasswordForEmail(
-        userEmail,
-        {
-            redirectTo: 'https://sanatanparivar.github.io/sanatan-parivar/'
-        }
-    );
+    const { error } =
+        await supabase.auth.resetPasswordForEmail(
+            userEmail,
+            {
+                redirectTo: SITE_URL
+            }
+        );
 
-    message.innerText = error
+    showMessage(
+        error
         ? error.message
-        : 'ईमेल पर पासवर्ड बदलने का लिंक भेज दिया गया है।';
+        : 'रिकवरी लिंक आपके ईमेल पर भेज दिया गया है।'
+    );
 };
 
-// SHOW RESET FORM AFTER RECOVERY LINK
+// PASSWORD RECOVERY EVENT
+
 supabase.auth.onAuthStateChange((event, session) => {
+
     if (event === 'PASSWORD_RECOVERY') {
-        document.getElementById('sp-reset-box').style.display = 'block';
-        message.innerText = 'कृपया अपना नया पासवर्ड बनाएँ।';
+
+        resetBox.style.display = 'block';
+
+        showMessage('कृपया अपना नया पासवर्ड बनाएँ।');
+
+        resetBox.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+        });
     }
+
 });
 
-// SAVE NEW PASSWORD
-document.getElementById('sp-update-password').onclick = async () => {
-    const newPassword = document.getElementById('sp-new-password').value;
+// UPDATE PASSWORD
+
+updateButton.onclick = async () => {
+
+    const newPassword =
+        document.getElementById('sp-new-password').value;
 
     if (newPassword.length < 6) {
-        message.innerText = 'पासवर्ड कम से कम 6 अक्षर का होना चाहिए।';
+        showMessage('पासवर्ड कम से कम 6 अक्षर का होना चाहिए।');
         return;
     }
+
+    showMessage('नया पासवर्ड सेव हो रहा है...');
 
     const { error } = await supabase.auth.updateUser({
         password: newPassword
     });
 
-    message.innerText = error
-        ? error.message
-        : 'आपका नया पासवर्ड सफलतापूर्वक सेव हो गया!';
-};
-<script type="module">
-import { createClient } from
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+    if (error) {
+        showMessage(error.message);
+    } else {
+        showMessage('आपका नया पासवर्ड सफलतापूर्वक सेव हो गया! अब लॉगिन कर सकते हैं।');
 
-const SUPABASE_URL = 'https://fflhtprkyrpiztjicqvj.supabase.co';
+        resetBox.style.display = 'none';
 
-const SUPABASE_KEY = 'sb_publishable_cfhgSLlisUWdGug2nt5nrg_Z_hOh9_p';
+        document.getElementById('sp-new-password').value = '';
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const message = document.getElementById('sp-message');
-
-const email = document.getElementById('sp-email');
-const password = document.getElementById('sp-password');
-
-document.getElementById('sp-signup').onclick = async () => {
-    if (!email.value || password.value.length < 6) {
-        message.innerText = 'सही ईमेल और कम से कम 6 अक्षर का पासवर्ड डालें।';
-        return;
-    }
-
-    message.innerText = 'पंजीकरण हो रहा है...';
-
-    const { error } = await supabase.auth.signUp({
-        email: email.value,
-        password: password.value,
-        options: {
-            emailRedirectTo: SUPABASE_URL.replace(
-                'https://fflhtprkyrpiztjicqvj.supabase.co',
-                'https://sanatanparivar.github.io/sanatan-parivar/'
-            )
-        }
-    });
-
-    message.innerText = error
-        ? error.message
-        : 'पंजीकरण सफल! अपने ईमेल में पुष्टि लिंक देखें।';
-};
-
-document.getElementById('sp-login').onclick = async () => {
-    const { error } = await supabase.auth.signInWithPassword({
-        email: email.value,
-        password: password.value
-    });
-
-    message.innerText = error
-        ? error.message
-        : 'आपका स्वागत है! लॉगिन सफल हुआ।';
-
-    if (!error) {
-        document.getElementById('sp-logout').style.display = 'inline-block';
+        logoutButton.style.display = 'inline-block';
     }
 };
 
-document.getElementById('sp-logout').onclick = async () => {
-    await supabase.auth.signOut();
-    message.innerText = 'आप सफलतापूर्वक लॉगआउट हो गए।';
-    document.getElementById('sp-logout').style.display = 'none';
+// LOGOUT
+
+logoutButton.onclick = async () => {
+
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        showMessage(error.message);
+    } else {
+        showMessage('आप सफलतापूर्वक लॉगआउट हो गए।');
+        logoutButton.style.display = 'none';
+    }
 };
+
 </script>
 
-<!-- LOGIN SYSTEM END -->
 </body>
-  </html>
+    </html>
