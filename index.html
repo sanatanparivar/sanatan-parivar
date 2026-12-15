@@ -288,6 +288,91 @@ footer {
     <br>
     प्रेम • सेवा • संस्कार • संस्कृति
 </footer>
+<!-- SANATAN PARIVAR LOGIN SYSTEM -->
 
+<section style="max-width:420px;margin:30px auto;padding:22px;background:white;border-radius:15px;box-shadow:0 2px 12px #0002;text-align:center;">
+
+<h2 style="color:#142746;">🕉️ सनातन परिवार में आपका स्वागत है</h2>
+
+<p>नए सदस्य हैं तो पंजीकरण करें।</p>
+
+<input id="sp-email" type="email" placeholder="अपना ईमेल लिखें"
+style="width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px;">
+
+<input id="sp-password" type="password" placeholder="पासवर्ड (कम से कम 6 अक्षर)"
+style="width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:8px;">
+
+<button id="sp-signup" class="btn">नया अकाउंट बनाएँ</button>
+
+<button id="sp-login" class="btn">लॉगिन करें</button>
+
+<button id="sp-logout" class="btn" style="display:none;">लॉगआउट</button>
+
+<p id="sp-message" style="margin-top:15px;font-size:14px;"></p>
+
+</section>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://fflhtprkyrpiztjicqvj.supabase.co';
+
+const SUPABASE_KEY = 'sb_publishable_cfhgSLlisUWdGug2nt5nrg_Z_hOh9_p';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const message = document.getElementById('sp-message');
+
+const email = document.getElementById('sp-email');
+const password = document.getElementById('sp-password');
+
+document.getElementById('sp-signup').onclick = async () => {
+    if (!email.value || password.value.length < 6) {
+        message.innerText = 'सही ईमेल और कम से कम 6 अक्षर का पासवर्ड डालें।';
+        return;
+    }
+
+    message.innerText = 'पंजीकरण हो रहा है...';
+
+    const { error } = await supabase.auth.signUp({
+        email: email.value,
+        password: password.value,
+        options: {
+            emailRedirectTo: SUPABASE_URL.replace(
+                'https://fflhtprkyrpiztjicqvj.supabase.co',
+                'https://sanatanparivar.github.io/sanatan-parivar/'
+            )
+        }
+    });
+
+    message.innerText = error
+        ? error.message
+        : 'पंजीकरण सफल! अपने ईमेल में पुष्टि लिंक देखें।';
+};
+
+document.getElementById('sp-login').onclick = async () => {
+    const { error } = await supabase.auth.signInWithPassword({
+        email: email.value,
+        password: password.value
+    });
+
+    message.innerText = error
+        ? error.message
+        : 'आपका स्वागत है! लॉगिन सफल हुआ।';
+
+    if (!error) {
+        document.getElementById('sp-logout').style.display = 'inline-block';
+    }
+};
+
+document.getElementById('sp-logout').onclick = async () => {
+    await supabase.auth.signOut();
+    message.innerText = 'आप सफलतापूर्वक लॉगआउट हो गए।';
+    document.getElementById('sp-logout').style.display = 'none';
+};
+</script>
+
+<!-- LOGIN SYSTEM END -->
 </body>
   </html>
