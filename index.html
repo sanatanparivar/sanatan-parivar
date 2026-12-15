@@ -309,9 +309,70 @@ style="width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius
 <button id="sp-logout" class="btn" style="display:none;">लॉगआउट</button>
 
 <p id="sp-message" style="margin-top:15px;font-size:14px;"></p>
+<button id="sp-forgot" class="btn">
+पासवर्ड भूल गए?
+</button>
 
+<div id="sp-reset-box" style="display:none;margin-top:15px;">
+    <h3>नया पासवर्ड बनाएँ</h3>
+    <input id="sp-new-password"
+    type="password"
+    placeholder="नया पासवर्ड (कम से कम 6 अक्षर)"
+    style="width:100%;padding:12px;margin:10px 0;">
+
+    <button id="sp-update-password" class="btn">
+    नया पासवर्ड सेव करें
+    </button>
+</div>
 </section>
+// FORGOT PASSWORD
+document.getElementById('sp-forgot').onclick = async () => {
+    const userEmail = email.value.trim();
 
+    if (!userEmail) {
+        message.innerText = 'पहले अपना ईमेल लिखें।';
+        return;
+    }
+
+    message.innerText = 'रिकवरी ईमेल भेजा जा रहा है...';
+
+    const { error } = await supabase.auth.resetPasswordForEmail(
+        userEmail,
+        {
+            redirectTo: 'https://sanatanparivar.github.io/sanatan-parivar/'
+        }
+    );
+
+    message.innerText = error
+        ? error.message
+        : 'ईमेल पर पासवर्ड बदलने का लिंक भेज दिया गया है।';
+};
+
+// SHOW RESET FORM AFTER RECOVERY LINK
+supabase.auth.onAuthStateChange((event, session) => {
+    if (event === 'PASSWORD_RECOVERY') {
+        document.getElementById('sp-reset-box').style.display = 'block';
+        message.innerText = 'कृपया अपना नया पासवर्ड बनाएँ।';
+    }
+});
+
+// SAVE NEW PASSWORD
+document.getElementById('sp-update-password').onclick = async () => {
+    const newPassword = document.getElementById('sp-new-password').value;
+
+    if (newPassword.length < 6) {
+        message.innerText = 'पासवर्ड कम से कम 6 अक्षर का होना चाहिए।';
+        return;
+    }
+
+    const { error } = await supabase.auth.updateUser({
+        password: newPassword
+    });
+
+    message.innerText = error
+        ? error.message
+        : 'आपका नया पासवर्ड सफलतापूर्वक सेव हो गया!';
+};
 <script type="module">
 import { createClient } from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
